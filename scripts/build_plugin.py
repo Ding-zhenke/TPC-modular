@@ -34,6 +34,8 @@ def build_plugin(source: Path, output: Path) -> Path:
                                  for part in p.relative_to(source).parts))
     files.extend(source / 'scripts' / name for name in SCRIPTS
                  if (source / 'scripts' / name).is_file())
+    # Ship the reviewed, read-only helper linked from the sweep skill.
+    files.append(source / 'skills/topological-parameter-scan/scripts/check_cases.py')
     for path in files:
         if not path.is_file():
             raise FileNotFoundError(path)
